@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shubham Wankhede — Development & CSR Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#F4F0E8;--bg2:#EDE8DC;--surface:#FDFAF4;--ink:#1C1A14;--mid:#4A4438;--muted:#9A9080;--rule:#D8D0BC;--navy:#1B3A6B;--rust:#A83420;--sage:#2E5E3A;--gold:#B8860B;--tag-bg:#EAE4D4;--card-bg:#FDFAF4;--expand-bg:#F7F2E8;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.5;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(244,240,232,0.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.nav-brand{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--navy);text-decoration:none;text-transform:uppercase;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--navy);}
+@media(max-width:600px){.nav-links{display:none;}}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:54px;border-bottom:1px solid var(--rule);}
+@media(max-width:768px){.hero{grid-template-columns:1fr;}}
+.hero-left{padding:80px 5vw;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--rule);}
+.hero-right{padding:60px 5vw;display:flex;flex-direction:column;justify-content:center;background:var(--bg2);}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--rust);margin-bottom:20px;opacity:0;animation:fadeUp .6s .1s forwards;}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,96px);font-weight:700;line-height:.92;letter-spacing:-2px;opacity:0;animation:fadeUp .7s .2s forwards;}
+.hero-name em{color:var(--navy);font-style:normal;}
+.hero-sub{font-size:clamp(13px,1.4vw,15px);color:var(--mid);margin-top:20px;max-width:460px;line-height:1.75;opacity:0;animation:fadeUp .7s .35s forwards;}
+.hero-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(14px,1.6vw,19px);font-style:italic;color:var(--navy);margin-top:22px;padding:14px 18px;border-left:3px solid var(--rust);background:rgba(168,52,32,.05);line-height:1.5;opacity:0;animation:fadeUp .7s .5s forwards;}
+.hero-cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;opacity:0;animation:fadeUp .7s .65s forwards;}
+.btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:11px 22px;text-decoration:none;transition:all .2s;border-radius:2px;cursor:pointer;border:none;}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--rust);}
+.btn-secondary{border:1px solid var(--rule);color:var(--mid);background:transparent;}
+.btn-secondary:hover{border-color:var(--navy);color:var(--navy);}
+
+.counters-title{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:24px;opacity:0;animation:fadeUp .6s .3s forwards;}
+.counters-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;opacity:0;animation:fadeUp .7s .5s forwards;}
+.counter-cell{background:var(--card-bg);border:1px solid var(--rule);padding:20px 18px;display:flex;flex-direction:column;gap:5px;transition:background .2s;}
+.counter-cell:hover{background:var(--tag-bg);}
+.counter-num{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:700;color:var(--navy);line-height:1;}
+.counter-label{font-size:11px;color:var(--muted);line-height:1.4;}
+.counter-sub{font-family:'DM Mono',monospace;font-size:9px;color:var(--rust);letter-spacing:1px;text-transform:uppercase;}
+
+.mh-map{width:100%;margin-bottom:24px;opacity:.75;}
+
+section{padding:90px 5vw;border-bottom:1px solid var(--rule);}
+.sec-header{display:flex;align-items:baseline;gap:16px;margin-bottom:52px;}
+.sec-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,52px);font-weight:600;color:var(--ink);line-height:1;}
+
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;}
+.filter-btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 18px;border:1px solid var(--rule);background:var(--card-bg);color:var(--mid);cursor:pointer;border-radius:2px;transition:all .2s;}
+.filter-btn:hover,.filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2px;}
+.project-card{background:var(--card-bg);border:1px solid var(--rule);cursor:pointer;transition:all .25s;position:relative;}
+.project-card:hover{background:var(--tag-bg);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.07);}
+.project-card.hidden{display:none;}
+.card-header{padding:26px 26px 18px;display:flex;flex-direction:column;gap:10px;}
+.card-icon-row{display:flex;align-items:center;justify-content:space-between;}
+.card-icon{font-size:24px;line-height:1;}
+.card-num{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--ink);line-height:1.2;}
+.card-problem{font-size:12px;color:var(--muted);font-style:italic;line-height:1.5;border-left:2px solid var(--rule);padding-left:10px;}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;padding:0 26px 14px;}
+.tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.5px;background:var(--tag-bg);color:var(--navy);padding:3px 9px;border-radius:2px;border:1px solid var(--rule);}
+.tag.rust{background:#FBF0EE;color:var(--rust);border-color:#E0C0B8;}
+.tag.sage{background:#EEF4F0;color:var(--sage);border-color:#B8D0C0;}
+.tag.gold{background:#FBF5E0;color:var(--gold);border-color:#E0D080;}
+.card-footer{padding:12px 26px 18px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;}
+.card-impact{font-size:11px;color:var(--sage);font-weight:500;}
+.card-hint{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;transition:color .2s;}
+.project-card:hover .card-hint{color:var(--navy);}
+
+.card-expanded{display:none;padding:0 26px 26px;border-top:1px solid var(--rule);background:var(--expand-bg);}
+.card-expanded.open{display:block;animation:expandIn .3s ease;}
+@keyframes expandIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+.exp-section{margin-top:18px;}
+.exp-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.exp-text{font-size:13px;color:var(--mid);line-height:1.8;}
+.exp-text strong{color:var(--ink);font-weight:500;}
+.exp-link{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:1px;margin-top:14px;transition:color .2s,border-color .2s;}
+.exp-link:hover{color:var(--rust);border-color:var(--rust);}
+.exp-link.na{color:var(--muted);border-color:var(--rule);cursor:default;}
+
+.timeline{position:relative;padding-left:44px;}
+.timeline::before{content:'';position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(to bottom,var(--navy),var(--rust),var(--sage),var(--gold));}
+.tl-item{position:relative;margin-bottom:52px;}
+.tl-item:last-child{margin-bottom:0;}
+.tl-dot{position:absolute;left:-44px;top:7px;width:18px;height:18px;border-radius:50%;background:var(--navy);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--navy);transition:transform .2s;}
+.tl-item:hover .tl-dot{transform:scale(1.25);}
+.tl-dot.rust{background:var(--rust);box-shadow:0 0 0 2px var(--rust);}
+.tl-dot.sage{background:var(--sage);box-shadow:0 0 0 2px var(--sage);}
+.tl-dot.gold{background:var(--gold);box-shadow:0 0 0 2px var(--gold);}
+.tl-date{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.tl-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--ink);margin-bottom:4px;line-height:1.2;}
+.tl-org{font-size:12px;color:var(--rust);font-weight:500;margin-bottom:10px;letter-spacing:.5px;}
+.tl-desc{font-size:14px;color:var(--mid);line-height:1.8;max-width:680px;}
+.tl-desc strong{color:var(--ink);font-weight:500;}
+.tl-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:36px;}}
+.about-text p{font-size:15px;color:var(--mid);margin-bottom:18px;line-height:1.85;}
+.about-text p strong{color:var(--ink);font-weight:500;}
+.hl-cards{display:flex;flex-direction:column;gap:14px;}
+.hl-card{background:var(--card-bg);border:1px solid var(--rule);border-left:3px solid var(--navy);padding:16px 18px;transition:all .2s;}
+.hl-card:hover{border-left-color:var(--rust);background:var(--tag-bg);}
+.hl-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--rust);margin-bottom:5px;}
+.hl-card p{font-size:13px;color:var(--mid);line-height:1.6;}
+.hl-card p strong{color:var(--ink);font-weight:500;}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px;}
+.skill-block{background:var(--card-bg);border:1px solid var(--rule);padding:22px 26px;transition:background .2s;}
+.skill-block:hover{background:var(--tag-bg);}
+.skill-cat{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);margin-bottom:10px;}
+.skill-items{font-size:13px;color:var(--mid);line-height:1.7;}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr;}}
+.contact-intro{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.8vw,36px);font-weight:500;line-height:1.3;color:var(--ink);}
+.contact-note{font-size:14px;color:var(--mid);line-height:1.8;margin-top:18px;}
+.contact-links{display:flex;flex-direction:column;gap:2px;}
+.c-link{display:flex;flex-direction:column;padding:16px 20px;background:var(--card-bg);border:1px solid var(--rule);text-decoration:none;transition:all .2s;}
+.c-link:hover{background:var(--tag-bg);border-color:var(--navy);}
+.c-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.c-val{font-size:14px;color:var(--navy);font-weight:500;}
+
+footer{padding:26px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--rule);}
+footer p{font-size:11px;color:var(--muted);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#">Shubham Wankhede</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Tools</a></li>
+    <li><a href="#timeline">Journey</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Development Professional · Mumbai, India</p>
+    <h1 class="hero-name">Shubham<br/><em>Wankhede</em></h1>
+    <p class="hero-sub">CSR Programme Management · Applied Field Research · Tech-Enabled Impact<br/>M.A. Development Studies, TISS · B.Tech Civil Engineering · Harvard Aspire Fellow</p>
+    <p class="hero-quote">"One of few development professionals who both designs CSR programmes and builds the tech to run them — field-tested across Maharashtra's tribal, forest, and urban communities."</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Tools & Projects</a>
+      <a href="mailto:m2024ds061@stud.tiss.ac.in" class="btn btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <p class="counters-title">Impact at a Glance</p>
+    <!-- Maharashtra SVG Map -->
+    <svg class="mh-map" viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg">
+      <path d="M55,75 Q78,52 115,58 Q138,48 162,64 Q182,52 208,58 Q232,50 258,64 Q278,56 298,70 Q312,82 308,100 Q298,118 280,124 Q262,134 244,128 Q222,144 200,138 Q182,152 160,145 Q138,158 118,148 Q96,158 80,142 Q62,130 56,112 Q46,94 55,75Z" fill="#1B3A6B" opacity=".1" stroke="#1B3A6B" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Mumbai -->
+      <circle cx="88" cy="142" r="6" fill="#A83420"/>
+      <circle cx="88" cy="142" r="12" fill="#A83420" opacity=".15"/>
+      <text x="100" y="147" font-family="DM Sans" font-size="9" fill="#A83420" font-weight="500">Mumbai</text>
+      <!-- Panvel -->
+      <circle cx="105" cy="130" r="4" fill="#B8860B"/>
+      <text x="112" y="134" font-family="DM Sans" font-size="8" fill="#B8860B">Panvel</text>
+      <!-- Tadoba -->
+      <circle cx="255" cy="96" r="5" fill="#2E5E3A"/>
+      <circle cx="255" cy="96" r="10" fill="#2E5E3A" opacity=".12"/>
+      <text x="264" y="100" font-family="DM Sans" font-size="9" fill="#2E5E3A">Tadoba</text>
+      <!-- Tribal Districts -->
+      <circle cx="195" cy="88" r="4" fill="#1B3A6B"/>
+      <text x="203" y="86" font-family="DM Sans" font-size="8" fill="#1B3A6B">Tribal Districts</text>
+      <!-- Lines -->
+      <line x1="88" y1="136" x2="105" y2="127" stroke="#B8860B" stroke-width=".8" stroke-dasharray="3,2" opacity=".6"/>
+      <line x1="88" y1="136" x2="193" y2="90" stroke="#1B3A6B" stroke-width=".8" stroke-dasharray="3,2" opacity=".5"/>
+      <line x1="88" y1="136" x2="252" y2="98" stroke="#2E5E3A" stroke-width=".8" stroke-dasharray="3,2" opacity=".5"/>
+      <text x="55" y="172" font-family="DM Mono" font-size="7.5" fill="#9A9080" letter-spacing="2">MAHARASHTRA · FIELD OPERATIONS</text>
+    </svg>
+    <div class="counters-grid">
+      <div class="counter-cell"><span class="counter-num" data-target="125" data-suffix="">0</span><span class="counter-label">Person field team led</span><span class="counter-sub">High Court Assessment</span></div>
+      <div class="counter-cell"><span class="counter-num" data-target="3000" data-suffix="+">0</span><span class="counter-label">Stakeholders managed</span><span class="counter-sub">Tribal Education Study</span></div>
+      <div class="counter-cell"><span class="counter-num" data-target="2500" data-suffix="+">0</span><span class="counter-label">Persons compensated</span><span class="counter-sub">Forest Dept. Findings</span></div>
+      <div class="counter-cell"><span class="counter-num" data-target="8" data-suffix="">0</span><span class="counter-label">Field tech tools built</span><span class="counter-sub">Live & Deployed</span></div>
+      <div class="counter-cell"><span class="counter-num" data-target="105" data-suffix="">0</span><span class="counter-label">Villages covered</span><span class="counter-sub">HWC Assessment</span></div>
+      <div class="counter-cell"><span class="counter-num" data-target="53" data-suffix="">0</span><span class="counter-label">Field investigators</span><span class="counter-sub">Coordinated & Trained</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-header reveal"><span class="sec-num">01</span><h2 class="sec-title">About</h2></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am a development sector professional based in Mumbai, currently pursuing an M.A. in Development Studies at TISS. My work sits at the intersection of <strong>CSR programme delivery, applied policy research, and field-deployed technology</strong> — built from the ground up to solve real problems in low-connectivity, high-stakes environments.</p>
+      <p>With a background in Civil Engineering and five years of community and field work, I bring an unusual combination: the ability to <strong>design a research framework, coordinate a 53-person field team, and build the data pipeline</strong> — all for the same project.</p>
+      <p>Every tool I've built was created because something wasn't working in the field — Google Forms failing on 2G, manual attendance with no accountability, GIS data that existed but couldn't be read by the people who needed it. <strong>I build to close that gap.</strong></p>
+    </div>
+    <div class="hl-cards reveal d1">
+      <div class="hl-card"><p class="hl-label">High Court of Bombay</p><p>Socio-economic impact assessment findings <strong>accepted by the Court</strong> and directly shaped community compensation frameworks across Maharashtra.</p></div>
+      <div class="hl-card"><p class="hl-label">Project Ekgaonwadi · Panvel</p><p><strong>Reversed government fund diversion</strong> for a tribal hamlet. Secured US-funded CSR resources, delivered electricity, water infrastructure, and livelihoods for women.</p></div>
+      <div class="hl-card"><p class="hl-label">Samagra · Govt. of UP</p><p>Built modular <strong>AI-in-education framework</strong> in collaboration with Govt. of Uttar Pradesh for deployment across government schools.</p></div>
+      <div class="hl-card"><p class="hl-label">Harvard Aspire Leadership Fellow</p><p>Selected as <strong>first-generation leader from India</strong> for global leadership training alongside peers from 40+ countries.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-header reveal"><span class="sec-num">02</span><h2 class="sec-title">Technology Built<br/>for Development</h2></div>
+  <p class="reveal" style="font-size:14px;color:var(--mid);max-width:580px;margin-bottom:28px;font-style:italic;">All tools were built in direct response to field realities — working solutions deployed in live programmes. Click any card to expand.</p>
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="tech">Tech Tools</button>
+    <button class="filter-btn" data-filter="field">Field Research</button>
+    <button class="filter-btn" data-filter="csr">CSR Delivery</button>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal" data-categories="tech field" onclick="toggleCard(this)">
+      <div class="card-header"><div class="card-icon-row"><span class="card-icon">📍</span><span class="card-num">01</span></div><h3 class="card-title">Field Attendance App</h3><p class="card-problem">"53 investigators. No internet. High Court accountability on the line."</p></div>
+      <div class="card-tags"><span class="tag">Offline-First</span><span class="tag">Mobile Web</span><span class="tag rust">Field-Deployed</span></div>
+      <div class="card-footer"><span class="card-impact">↗ Supported High Court of Bombay findings</span><span class="card-hint">TAP TO EXPAND</span></div>
+      <div class="card-expanded">
+        <div class="exp-section"><p class="exp-label">The Problem</p><p class="exp-text">53 investigators deployed across multiple districts in Maharashtra had no internet access. Standard check-in tools were useless. Investigator accountability directly affected the legal credibility of a High Court-mandated socioeconomic impact assessment.</p></div>
+        <div class="exp-section"><p class="exp-label">How It Works</p><p class="exp-text">Lightweight mobile-first web app built for <strong>offline-first operation</strong> — functions without connectivity and syncs on reconnection. Built for basic Android devices. No app installation required.</p></div>
+        <div class="exp-section"><p class="exp-label">Impact</p><p class="exp-text">Used by all <strong>53 field investigators</strong> across a multi-district study. Enabled real-time tracking — directly supporting findings accepted by the High Court of Bombay.</p></div>
+        <a href="https://attendance-tiss-field-employee.web.app/" class="exp-link" target="_blank">View Live Tool →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal d1" data-categories="tech field" onclick="toggleCard(this)">
+      <div class="card-header"><div class="card-icon-row"><span class="card-icon">📋</span><span class="card-num">02</span></div><h3 class="card-title">MGNREGA Field Data Collection Platform</h3><p class="card-problem">"Google Forms failed on 2G. With 3,000+ stakeholders, data loss wasn't an option."</p></div>
+      <div class="card-tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Offline Storage</span><span class="tag rust">3,000+ Stakeholders</span></div>
+      <div class="card-footer"><span class="card-impact">↗ Informed Maharashtra tribal education policy reform</span><span class="card-hint">TAP TO EXPAND</span></div>
+      <div class="card-expanded">
+        <div class="exp-section"><p class="exp-label">The Problem</p><p class="exp-text">Google Forms failed repeatedly: wouldn't load on 2G, couldn't be filled offline, and partially completed submissions were lost mid-submission. With 3,000+ stakeholders in remote tribal areas, data loss was not an option.</p></div>
+        <div class="exp-section"><p class="exp-label">How It Works</p><p class="exp-text">Custom <strong>HTML/CSS/JS platform</strong> — lightweight, offline-capable, zero external dependencies. Local data storage with deferred sync. Drop-in replacement for Google Forms, no installation required.</p></div>
+        <div class="exp-section"><p class="exp-label">Impact</p><p class="exp-text">Deployed across <strong>53 field investigators</strong> covering 3,000+ stakeholders. Dataset directly informed a policy brief that <strong>reformed tribal student education policy in Maharashtra</strong>.</p></div>
+        <a href="https://wankhedeshubh020-creator.github.io/MGNREGA-Data-Collection-Tool/" class="exp-link" target="_blank">View Live Tool →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal d2" data-categories="tech field" onclick="toggleCard(this)">
+      <div class="card-header"><div class="card-icon-row"><span class="card-icon">📸</span><span class="card-num">03</span></div><h3 class="card-title">OCR → GPS Coordinate Pipeline</h3><p class="card-problem">"105 villages. Manual location verification was a quality control bottleneck."</p></div>
+      <div class="card-tags"><span class="tag">OCR</span><span class="tag">EXIF Parsing</span><span class="tag sage">Spatial Verification</span></div>
+      <div class="card-footer"><span class="card-impact">↗ Supported compensation to 2,500+ affected persons</span><span class="card-hint">TAP TO EXPAND</span></div>
+      <div class="card-expanded">
+        <div class="exp-section"><p class="exp-label">The Problem</p><p class="exp-text">Field investigators submitted geotagged photos as proof of site visits, but verifying GPS data embedded in images was manual and inconsistent. Across 105 villages in the Human-Wildlife Conflict assessment, this was a serious bottleneck.</p></div>
+        <div class="exp-section"><p class="exp-label">How It Works</p><p class="exp-text">OCR pipeline extracting GPS metadata from image EXIF data and on-image text. Automated lat/long parsing cross-referenced against expected village coordinates. <strong>Semi-automated</strong> — flags outliers for human review.</p></div>
+        <div class="exp-section"><p class="exp-label">Impact</p><p class="exp-text">Streamlined spatial verification across <strong>105 villages in Tadoba Buffer Zone</strong>. Compensation released to <strong>2,500+ affected persons</strong> based on verified location data submitted to Maharashtra Forest Department.</p></div>
+        <span class="exp-link na">Link coming soon</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-categories="tech field csr" onclick="toggleCard(this)">
+      <div class="card-header"><div class="card-icon-row"><span class="card-icon">🗺️</span><span class="card-num">04</span></div><h3 class="card-title">GIS Impact Assessment Tools</h3><p class="card-problem">"Excel couldn't map wildlife corridors or hydrological flows."</p></div>
+      <div class="card-tags"><span class="tag">QGIS</span><span class="tag">Hydrological Data</span><span class="tag sage">Forest Dept.</span></div>
+      <div class="card-footer"><span class="card-impact">↗ Presented to Forest Dept., Dholakia Foundation & policymakers</span><span class="card-hint">TAP TO EXPAND</span></div>
+      <div class="card-expanded">
+        <div class="exp-section"><p class="exp-label">The Problem</p><p class="exp-text">Two large-scale assessments required spatial analysis: (1) Ghagadiya River rejuvenation — hydrological data visualisation; (2) Human-Wildlife Conflict in Tadoba Buffer Zone — conflict hotspot mapping, wildlife corridor overlays, household-level compensation data.</p></div>
+        <div class="exp-section"><p class="exp-label">How It Works</p><p class="exp-text"><strong>QGIS</strong> with custom layers for conflict hotspot mapping, wildlife corridor overlays, and household compensation data. Government and CSR datasets integrated into spatial formats for stakeholder-facing reports.</p></div>
+        <div class="exp-section"><p class="exp-label">Impact</p><p class="exp-text">Findings presented to <strong>Forest Govt. officers, Dholakia Foundation CSR, and policymakers</strong>. Directly supported compensation release to 2,500+ affected persons.</p></div>
+        <span class="exp-link na">Link coming soon</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal d1" data-categories="tech csr" onclick="toggleCard(this)">
+      <div class="card-header"><div class="card-icon-row"><span class="card-icon">🤖</span><span class="card-num">05</span></div><h3 class="card-title">AI-in-Education Framework</h3><p class="card-problem">"UP's government schools needed AI that could actually scale."</p></div>
+      <div class="card-tags"><span class="tag">AI/ML</span><span class="tag">EdTech</span><span class="tag rust">Samagra Challenge</span><span class="tag">Govt. of UP</span></div>
+      <div class="card-footer"><span class="card-impact">↗ Built with Samagra Education & Govt. of Uttar Pradesh</span><span class="card-hint">TAP TO EXPAND</span></div>
+      <div class="card-expanded">
+        <div class="exp-section"><p class="exp-label">The Problem</p><p class="exp-text">Existing edtech tools were monolithic and hard to adapt across varied government school contexts. Teachers needed lesson planning support; students needed personalised practice — no single tool served both at UP's scale.</p></div>
+        <div class="exp-section"><p class="exp-label">How It Works</p><p class="exp-text"><strong>Modular AI framework</strong>: AI-assisted quiz generation for personalised student practice, and AI-supported lesson planning for teachers. Each component deployable independently or combined.</p></div>
+        <div class="exp-section"><p class="exp-label">Impact</p><p class="exp-text">Developed in partnership with <strong>Samagra Education and Government of Uttar Pradesh</strong> — one of India's largest state education systems. Designed for scale deployment.</p></div>
+        <span class="exp-link na">Link coming soon</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal d2" data-categories="tech" onclick="toggleCard(this)">
+      <div class="card-header"><div class="card-icon-row"><span class="card-icon">⚡</span><span class="card-num">06</span></div><h3 class="card-title">Energy Sector Monitoring Dashboard</h3><p class="card-problem">"WRI published rich energy data. Nobody could read it."</p></div>
+      <div class="card-tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag sage">WRI Data</span></div>
+      <div class="card-footer"><span class="card-impact">↗ Decision-support tool for govt. energy programme staff</span><span class="card-hint">TAP TO EXPAND</span></div>
+      <div class="card-expanded">
+        <div class="exp-section"><p class="exp-label">The Problem</p><p class="exp-text">World Resources Institute energy datasets were published as raw CSVs — rich data, but inaccessible to non-technical government programme staff who needed to compare energy capacity across nations and track infrastructure by type.</p></div>
+        <div class="exp-section"><p class="exp-label">How It Works</p><p class="exp-text"><strong>Python + Streamlit</strong> dashboard ingesting WRI CSV data. Features: interactive spatial distribution maps, cross-national comparison views, filtering by energy type, and analytical summaries.</p></div>
+        <div class="exp-section"><p class="exp-label">Impact</p><p class="exp-text">Transformed static datasets into an <strong>interactive decision-support interface</strong> enabling spatial and comparative analysis for government energy programme staff.</p></div>
+        <a href="https://global-power-analytics-sw.streamlit.app/" class="exp-link" target="_blank">View Live Dashboard →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-categories="tech csr" onclick="toggleCard(this)">
+      <div class="card-header"><div class="card-icon-row"><span class="card-icon">📊</span><span class="card-num">07</span></div><h3 class="card-title">HTML Data Visualisation Dashboards</h3><p class="card-problem">"Programme data needed to be readable by stakeholders, not just analysts."</p></div>
+      <div class="card-tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Data Viz</span><span class="tag rust">M&E Reporting</span></div>
+      <div class="card-footer"><span class="card-impact">↗ Used across government & CSR reporting cycles</span><span class="card-hint">TAP TO EXPAND</span></div>
+      <div class="card-expanded">
+        <div class="exp-section"><p class="exp-label">The Problem</p><p class="exp-text">M&E data was being collected but outputs — raw spreadsheets and static reports — weren't accessible to government officials and CSR teams who needed to act on them.</p></div>
+        <div class="exp-section"><p class="exp-label">How It Works</p><p class="exp-text">Interactive <strong>HTML dashboards</strong> translating field data and programme metrics into clear, navigable visual formats. No server required, deployable anywhere.</p></div>
+        <div class="exp-section"><p class="exp-label">Impact</p><p class="exp-text">Used across multiple programme cycles for <strong>government officials, CSR teams, and community-facing reports</strong>. Reduced interpretation time for non-technical stakeholders.</p></div>
+        <span class="exp-link na">Link coming soon</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal d1" data-categories="csr field" onclick="toggleCard(this)" style="border-left:3px solid var(--rust);">
+      <div class="card-header"><div class="card-icon-row"><span class="card-icon">🏘️</span><span class="card-num">08</span></div><h3 class="card-title">Project Ekgaonwadi</h3><p class="card-problem">"A tribal hamlet — funds diverted, community forgotten by the system."</p></div>
+      <div class="card-tags"><span class="tag rust">Community Infrastructure</span><span class="tag">US-Funded CSR</span><span class="tag sage">Livelihood Creation</span></div>
+      <div class="card-footer"><span class="card-impact">↗ Electricity, water, livelihood & education delivered</span><span class="card-hint">TAP TO EXPAND</span></div>
+      <div class="card-expanded">
+        <div class="exp-section"><p class="exp-label">The Challenge</p><p class="exp-text">A tribal hamlet in Panvel region had been abandoned — CSR funds meant for the community were diverted by government agencies toward road development in a different village. No electricity, no reliable water, no institutional support.</p></div>
+        <div class="exp-section"><p class="exp-label">What Was Delivered</p><p class="exp-text">Successfully <strong>reversed government fund diversion</strong>, secured US-funded CSR resources, and delivered: electricity connection, borewell & water tank construction, and community hall — transformed into a trekkers' rest point <strong>generating livelihood for women</strong>. Career guidance sessions and education kits for children.</p></div>
+        <div class="exp-section"><p class="exp-label">What Made It Work</p><p class="exp-text">Persistent stakeholder engagement with government agencies, CSR funders, and community leaders. Built the evidence case demonstrating fund diversion had occurred and redirected resources to the rightful community.</p></div>
+        <span class="exp-link na">Documentation coming soon</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" style="background:var(--bg2);">
+  <div class="sec-header reveal"><span class="sec-num">03</span><h2 class="sec-title">The Journey</h2></div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot gold"></div>
+      <p class="tl-date">2012 — 2018</p>
+      <h3 class="tl-title">Engineering Foundation</h3>
+      <p class="tl-org">Sardar Patel College of Engineering, Mumbai</p>
+      <p class="tl-desc">B.Tech in Civil Engineering — built skills in infrastructure project management, multi-stakeholder coordination, and technical problem-solving.</p>
+      <div class="tl-pills"><span class="tag">Civil Engineering</span><span class="tag">Infrastructure</span></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot rust"></div>
+      <p class="tl-date">Jun 2018 — Mar 2020</p>
+      <h3 class="tl-title">Site Engineer — Large Scale Infrastructure</h3>
+      <p class="tl-org">Lodha Developers, Mumbai</p>
+      <p class="tl-desc">Managed execution of <strong>two 29-storey towers</strong> — coordinated 500+ workers, oversaw resource allocation, budgeting, and quality control within a record 5-month timeline.</p>
+      <div class="tl-pills"><span class="tag">500+ Workers</span><span class="tag">Budget Management</span><span class="tag">Project Delivery</span></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot sage"></div>
+      <p class="tl-date">2020 — 2024</p>
+      <h3 class="tl-title">Career Pivot — Development Sector</h3>
+      <p class="tl-org">Savitribai Charitable Trust & Research Centre</p>
+      <p class="tl-desc">Deliberate career change toward social impact. Volunteered every weekend teaching marginalised students, coordinated <strong>COVID-19 frontline community response</strong>, and built deep knowledge of Indian governance, education policy, and constitutional frameworks.</p>
+      <div class="tl-pills"><span class="tag rust">Community Work</span><span class="tag sage">COVID Response</span><span class="tag">Education</span><span class="tag">Policy</span></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <p class="tl-date">2024 — Present</p>
+      <h3 class="tl-title">M.A. Development Studies — TISS</h3>
+      <p class="tl-org">Tata Institute of Social Sciences, Mumbai</p>
+      <p class="tl-desc">Specialising in Education, Urban & Environmental Policy. Simultaneously serving as <strong>Convenor, Central Placement Committee</strong> — leading a team of 10 managing end-to-end placements for India's premier development studies institution.</p>
+      <div class="tl-pills"><span class="tag">Dev Studies</span><span class="tag">Urban Policy</span><span class="tag">Environment</span></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot gold"></div>
+      <p class="tl-date">2024</p>
+      <h3 class="tl-title">Harvard Aspire Leadership Fellow</h3>
+      <p class="tl-org">Harvard Aspire Institute, Massachusetts, USA</p>
+      <p class="tl-desc">Selected as <strong>first-generation leader from India</strong> for global leadership training alongside peers from 40+ countries.</p>
+      <div class="tl-pills"><span class="tag gold">Harvard Fellow</span><span class="tag">Global Leadership</span><span class="tag">40+ Countries</span></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot rust"></div>
+      <p class="tl-date">Dec 2024 — Dec 2025</p>
+      <h3 class="tl-title">Research & Project Associate</h3>
+      <p class="tl-org">TISS CE-CSR, Under Prof. Geetanjoy Sahu</p>
+      <p class="tl-desc">Led 4 government-commissioned projects, a <strong>High Court-mandated 125-person field operation</strong>, the Ekgaonwadi tribal CSR intervention, and built 8 field-deployed technology tools — simultaneously.</p>
+      <div class="tl-pills"><span class="tag rust">High Court</span><span class="tag">125-Person Team</span><span class="tag sage">8 Tech Tools Built</span><span class="tag">Ekgaonwadi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header reveal"><span class="sec-num">04</span><h2 class="sec-title">Skills &<br/>Competencies</h2></div>
+  <div class="skills-grid">
+    <div class="skill-block reveal"><p class="skill-cat">CSR / Dev PM</p><p class="skill-items">End-to-end project design, implementation, M&E, impact reporting, budget management, CSR compliance, impact assessment</p></div>
+    <div class="skill-block reveal d1"><p class="skill-cat">Research Methods</p><p class="skill-items">Mixed-methods design, FGDs, surveys, interviews, secondary data analysis, policy briefs</p></div>
+    <div class="skill-block reveal d2"><p class="skill-cat">Tech & Data</p><p class="skill-items">Python, SPSS, STATA, R, Power BI, MS Office Suite, SQL, QGIS, HTML/CSS/JS, Streamlit</p></div>
+    <div class="skill-block reveal"><p class="skill-cat">Field Operations</p><p class="skill-items">Multi-district coordination, investigator training, community mobilisation, stakeholder liaison</p></div>
+    <div class="skill-block reveal d1"><p class="skill-cat">Stakeholder Management</p><p class="skill-items">High Court, state & district govt. depts., NGOs, corporates, universities, communities</p></div>
+    <div class="skill-block reveal d2"><p class="skill-cat">Communication</p><p class="skill-items">Report writing, presentations, concept notes, internal & external programme communications</p></div>
+    <div class="skill-block reveal"><p class="skill-cat">Languages</p><p class="skill-items">English — Professional &nbsp;|&nbsp; Hindi — Fluent (written & spoken) &nbsp;|&nbsp; Marathi — Native</p></div>
+    <div class="skill-block reveal d1"><p class="skill-cat">Certifications</p><p class="skill-items">IBM Data Science Professional Certificate &nbsp;|&nbsp; Harvard Aspire Leadership Fellow</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-header reveal"><span class="sec-num">05</span><h2 class="sec-title">Get in Touch</h2></div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="contact-intro">Open to CSR programme roles, development sector partnerships, and applied research collaborations.</p>
+      <p class="contact-note">Based in Mumbai. Available for field travel across India.<br/>Currently pursuing M.A. Development Studies at TISS (Expected May 2026).</p>
+      <svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:300px;margin-top:28px;opacity:.55;">
+        <circle cx="50" cy="50" r="35" fill="#1B3A6B" opacity=".08" stroke="#1B3A6B" stroke-width="1"/>
+        <circle cx="50" cy="50" r="6" fill="#A83420"/>
+        <text x="50" y="94" text-anchor="middle" font-family="DM Mono" font-size="7" fill="#9A9080" letter-spacing="1">MUMBAI</text>
+        <line x1="56" y1="50" x2="160" y2="50" stroke="#1B3A6B" stroke-width=".8" stroke-dasharray="4,3" opacity=".4"/>
+        <circle cx="166" cy="50" r="4" fill="#2E5E3A"/>
+        <text x="166" y="66" text-anchor="middle" font-family="DM Mono" font-size="7" fill="#2E5E3A" letter-spacing="1">PAN-INDIA</text>
+        <line x1="56" y1="44" x2="220" y2="22" stroke="#B8860B" stroke-width=".8" stroke-dasharray="4,3" opacity=".35"/>
+        <circle cx="226" cy="20" r="3.5" fill="#B8860B"/>
+        <text x="232" y="24" font-family="DM Mono" font-size="7" fill="#B8860B">HARVARD</text>
+      </svg>
+    </div>
+    <div class="contact-links reveal d1">
+      <a href="mailto:m2024ds061@stud.tiss.ac.in" class="c-link"><span class="c-label">Email</span><span class="c-val">m2024ds061@stud.tiss.ac.in</span></a>
+      <a href="tel:+917030118928" class="c-link"><span class="c-label">Phone</span><span class="c-val">+91 70301 18928</span></a>
+      <a href="https://linkedin.com/in/shubhamwankhede" target="_blank" class="c-link"><span class="c-label">LinkedIn</span><span class="c-val">linkedin.com/in/shubhamwankhede</span></a>
+      <a href="https://github.com/wankhedeshubh020" target="_blank" class="c-link"><span class="c-label">GitHub</span><span class="c-val">github.com/wankhedeshubh020</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Shubham Wankhede · Mumbai, India</p>
+  <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;">wankhedeshubh020.github.io</p>
+</footer>
+
+<script>
+// SCROLL REVEAL
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*50); ro.unobserve(e.target); }
+  });
+},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// COUNTERS
+function animateCounter(el){
+  const target=parseInt(el.dataset.target), suffix=el.dataset.suffix||'', dur=1800, start=performance.now();
+  function tick(now){
+    const p=Math.min((now-start)/dur,1), eased=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(eased*target).toLocaleString('en-IN')+suffix;
+    if(p<1) requestAnimationFrame(tick); else el.textContent=target.toLocaleString('en-IN')+suffix;
+  }
+  requestAnimationFrame(tick);
+}
+const co=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){animateCounter(e.target);co.unobserve(e.target);} });
+},{threshold:0.5});
+document.querySelectorAll('[data-target]').forEach(el=>co.observe(el));
+
+// PROJECT CARD EXPAND
+function toggleCard(card){
+  const exp=card.querySelector('.card-expanded'), isOpen=exp.classList.contains('open');
+  document.querySelectorAll('.card-expanded.open').forEach(e=>e.classList.remove('open'));
+  if(!isOpen){ exp.classList.add('open'); setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'nearest'}),100); }
+}
+
+// FILTER
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(c=>{
+      c.classList.toggle('hidden', f!=='all' && !(c.dataset.categories||'').includes(f));
+    });
+  });
+});
+</script>
+</body>
+</html>
